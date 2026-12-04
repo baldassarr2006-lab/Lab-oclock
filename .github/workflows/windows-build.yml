@@ -7,6 +7,9 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: windows-latest
@@ -19,8 +22,14 @@ jobs:
         with:
           dotnet-version: 7.0.410
 
+      - name: Show .NET SDK
+        run: dotnet --info
+
       - name: Install .NET MAUI workload
         run: dotnet workload install maui
+
+      - name: Show installed workloads
+        run: dotnet workload list
 
       - name: Restore project workloads
         run: dotnet workload restore .\ChronoLab\ChronoLab.csproj
