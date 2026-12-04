@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Application
+    x:Class="ChronoLab.App"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <Color x:Key="PageBackground">#F2F2F2</Color>
+            <Color x:Key="CardBackground">#FFFFFF</Color>
+            <Color x:Key="CardBorder">#CCCCCC</Color>
+            <Color x:Key="Accent">#315F86</Color>
+            <Color x:Key="MainText">#222222</Color>
+            <Color x:Key="MutedText">#555555</Color>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

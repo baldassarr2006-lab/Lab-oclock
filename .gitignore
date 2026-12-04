@@ -1,0 +1,9 @@
+.vs/
+.vscode/
+**/bin/
+**/obj/
+artifacts/
+publish/
+*.user
+*.suo
+ChronoLab-win-x64.zip

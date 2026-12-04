@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="ChronoLab.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:components="clr-namespace:ChronoLab.Components"
+    BackgroundColor="#F2F2F2"
+    Title="Часы и секундомер">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+            <Label Text="Часы и секундомер"
+                   FontSize="26"
+                   FontAttributes="Bold"
+                   TextColor="#222222" />
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
+                <Frame Grid.Column="0"
+                       Padding="16"
+                       CornerRadius="8"
+                       HasShadow="False"
+                       BackgroundColor="White"
+                       BorderColor="#CCCCCC">
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="Текущее время"
+                               FontSize="19"
+                               FontAttributes="Bold"
+                               TextColor="#222222" />
+
+                        <components:AnalogClockView HeightRequest="320"
+                                                    WidthRequest="320"
+                                                    HorizontalOptions="Center"
+                                                    VerticalOptions="Center" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Секундомер -->
+                <Frame Grid.Column="1"
+                       Padding="16"
+                       CornerRadius="8"
+                       HasShadow="False"
+                       BackgroundColor="White"
+                       BorderColor="#CCCCCC">
+                    <VerticalStackLayout Spacing="14">
+                        <Label Text="Секундомер"
+                               FontSize="19"
+                               FontAttributes="Bold"
+                               TextColor="#222222" />
+
+                        <Label Text="Измерение прошедшего времени"
+                               FontSize="13"
+                               TextColor="#555555" />
+
+                        <components:SevenSegmentDisplay x:Name="StopwatchDisplay"
+                                                        HeightRequest="112"
+                                                        WidthRequest="330"
+                                                        HorizontalOptions="Center" />
+
+                        <Label Text="Часы     Минуты     Секунды     Сотые"
+                               FontSize="11"
+                               TextColor="#555555"
+                               HorizontalTextAlignment="Center" />
+
+                        <HorizontalStackLayout Spacing="10"
+                                               HorizontalOptions="Center">
+                            <Button Text="Старт"
+                                    BackgroundColor="#DCE8F5"
+                                    TextColor="#222222"
+                                    FontSize="14"
+                                    CornerRadius="6"
+                                    HeightRequest="40"
+                                    WidthRequest="84"
+                                    Clicked="StartButton_Clicked" />
+                            <Button Text="Пауза"
+                                    BackgroundColor="#E6E6E6"
+                                    TextColor="#222222"
+                                    FontSize="14"
+                                    CornerRadius="6"
+                                    HeightRequest="40"
+                                    WidthRequest="84"
+                                    Clicked="PauseButton_Clicked" />
+                            <Button Text="Сброс"
+                                    BackgroundColor="#E6E6E6"
+                                    TextColor="#222222"
+                                    FontSize="14"
+                                    CornerRadius="6"
+                                    HeightRequest="40"
+                                    WidthRequest="84"
+                                    Clicked="ResetButton_Clicked" />
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+                </Frame>
+            </Grid>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
